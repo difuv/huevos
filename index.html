@@ -132,7 +132,24 @@ tr.base td{font-weight:700; background:var(--bad-soft); color:var(--bad)}
 
 .notes{font-size:.88rem; color:var(--soft)}
 .notes li{margin-bottom:6px}
-footer{margin-top:36px; font-size:.85rem; color:var(--soft); border-top:1px solid var(--line); padding-top:14px}
+/* Hablarlo */
+.tips{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.tip{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px}
+.tip b{display:block; font-family:var(--f-display); font-size:1.08rem; margin-bottom:4px}
+.tip p{margin:0; font-size:.93rem; color:var(--soft)}
+.args{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.arg{background:var(--card); border:1px solid var(--line); border-left:5px solid var(--yolk); border-radius:14px; padding:14px 16px}
+.arg .who{font-size:.76rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--soft)}
+.arg h4{font-family:var(--f-display); font-size:1.15rem; margin:2px 0 6px; line-height:1.15}
+.arg p{margin:0; font-size:.93rem}
+.faq{display:grid; gap:8px}
+.faq details{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 14px}
+.faq summary{cursor:pointer; font-weight:700}
+.faq details p{margin:8px 0 2px; font-size:.93rem; color:var(--soft)}
+.share{background:var(--leaf-soft); border-radius:18px; padding:18px 20px; display:grid; gap:10px}
+.share blockquote{margin:0; background:var(--card); border-radius:12px; padding:12px 14px; font-size:.95rem}
+.btn{justify-self:start; border:0; border-radius:999px; padding:9px 18px; background:var(--leaf); color:var(--bg); font-weight:800; cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
 .sites{display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:center; padding-top:14px; margin-top:14px; border-top:1px solid var(--line); font-size:.88rem}
 .sites a{text-decoration:none; font-weight:600; color:inherit; opacity:.85}
 .sites a:hover{opacity:1; text-decoration:underline}
@@ -250,6 +267,43 @@ footer{margin-top:36px; font-size:.85rem; color:var(--soft); border-top:1px soli
     </div>
   </section>
 
+  <!-- 4. Hablarlo -->
+  <section class="step" aria-labelledby="hHablar">
+    <h2 id="hHablar"><span class="step-n">4</span>Cómo hablarlo con otros</h2>
+    <p class="sub">Si querés que tu familia o tus amigos coman menos huevo, estos datos ayudan. Lo que más convence casi nunca es un sermón: es una buena comida y una charla sin juicio.</p>
+
+    <div class="tips">
+      <div class="tip"><b>Preguntá antes de explicar</b><p>"¿Sabías que somos el país que más huevos come?" abre más que "no deberías comer huevo".</p></div>
+      <div class="tip"><b>Empezá por lo que le importa</b><p>A alguien le mueve la plata, a otro los animales, a otro la salud. Elegí un solo argumento, el suyo.</p></div>
+      <div class="tip"><b>Cociná, no discutas</b><p>Un budín con banana o una tortilla de garbanzo convence más que diez datos. Contá después que no llevaba huevo.</p></div>
+      <div class="tip"><b>Pedí un paso chico</b><p>"Probá cambiar los huevos de la torta" funciona mejor que "dejá el huevo". Cada huevo cuenta.</p></div>
+    </div>
+
+    <h3 style="margin:28px 0 10px; font-size:1.35rem">Argumentos según a quién le hablás</h3>
+    <div class="args">
+      <div class="arg"><div class="who">Para quien cuida la plata</div><h4>Lo mismo en proteína, por menos de la mitad</h4><p>Un huevo sale unos $233 (maple de 30 a $6.990). La porción de lentejas o de harina de garbanzo que da la misma proteína cuesta alrededor de $80 a $110, y además trae fibra.</p></div>
+      <div class="arg"><div class="who">Para quien quiere a los animales</div><h4>Menos espacio que una hoja A4</h4><p>La mayoría de las gallinas ponedoras de Argentina vive en jaulas, sin poder abrir las alas. Por cada gallina que entra a producir, en general se descarta un pollito macho al nacer.</p></div>
+      <div class="arg"><div class="who">Para quien se preocupa por el ambiente</div><h4>Cada maple pesa en el clima</h4><p>Producir un kilo de huevo emite unos 4,7 kg de CO₂ y usa unos 580 litros de agua dulce. Las legumbres que lo reemplazan necesitan mucho menos.</p></div>
+      <div class="arg"><div class="who">Para quien piensa en su salud</div><h4>Sumar fibra, sin colesterol</h4><p>El huevo no tiene fibra y la mayoría comemos menos de la recomendada. Las legumbres suman fibra y no tienen colesterol. Sobre el huevo en sí, la evidencia no es unánime: mejor no exagerar.</p></div>
+      <div class="arg"><div class="who">Para quien dice "no sabría qué cocinar"</div><h4>Es más fácil de lo que parece</h4><p>En tortas y budines nadie nota la diferencia. Para tortillas y rebozados, harina de garbanzo y agua. El plan de cuatro semanas de arriba sirve de guía.</p></div>
+    </div>
+
+    <h3 style="margin:28px 0 10px; font-size:1.35rem">Lo que te van a decir</h3>
+    <div class="faq">
+      <details><summary>"¿Y de dónde saco la proteína?"</summary><p>De las legumbres. La porción de lentejas o de harina de garbanzo que reemplaza un huevo tiene la misma proteína. Mirá la tabla de reemplazos.</p></details>
+      <details><summary>"Las gallinas ponen igual, no les hace nada."</summary><p>Las ponedoras de la industria fueron seleccionadas para poner unos 300 huevos por año, casi uno por día, y a las 80 semanas de postura se las manda a faena. Cuantos más huevos se compran, más gallinas viven así.</p></details>
+      <details><summary>"Yo compro huevos de gallinas libres."</summary><p>Es un paso mejor que la jaula, y vale reconocerlo. Pero las gallinas de granjas libres de jaula en general también vienen de incubadoras donde se descarta a los machos.</p></details>
+      <details><summary>"Un huevo por día no hace mal."</summary><p>Puede ser: en personas sanas, varios estudios no encontraron más riesgo con hasta uno por día. Por eso conviene no centrar la charla en la salud: la plata y las gallinas son argumentos más firmes.</p></details>
+      <details><summary>"El asado de los argentinos es peor."</summary><p>Puede que tenga razón, y no hace falta discutirlo. Cambiar un hábito no impide cambiar otro, y el huevo es de los más fáciles de reemplazar.</p></details>
+    </div>
+
+    <h3 style="margin:28px 0 10px; font-size:1.35rem">Un mensaje para compartir</h3>
+    <div class="share">
+      <blockquote id="shareText">¿Sabías que Argentina es el país que más huevos come por persona en el mundo? Con 8 huevos por semana, casi una gallina y media vive en jaula todo el año para vos. Probá cambiar algunos por lentejas o harina de garbanzo: misma proteína, más fibra y más barato. Calculá el tuyo: https://huevos-gamma.vercel.app</blockquote>
+      <button type="button" class="btn" id="copyShare">Copiar mensaje</button>
+    </div>
+  </section>
+
   <section class="step notes" aria-labelledby="hFuentes">
     <h2 id="hFuentes" style="font-size:1.4rem">Fuentes y cómo calculamos</h2>
     <ul>
@@ -262,7 +316,6 @@ footer{margin-top:36px; font-size:.85rem; color:var(--soft); border-top:1px soli
     </ul>
   </section>
 
-  <footer>Una herramienta de <a href="https://www.activismo.org" target="_blank" rel="noopener">activismo.org</a>.</footer>
   <nav class="sites" aria-label="Herramientas">
     <a href="https://observatorio-ia-animales.vercel.app">Observatorio</a>
     <a href="https://observatorio-ia-animales.vercel.app/pregunta/">Preguntá</a>
@@ -377,6 +430,12 @@ function update(){
 }
 
 $("eggs").addEventListener("input", e=>{ eggs=+e.target.value; update(); });
+$("copyShare").addEventListener("click", async e=>{
+  const b=e.currentTarget, t=$("shareText").textContent;
+  try{ await navigator.clipboard.writeText(t); b.textContent="Copiado"; }
+  catch(_){ const r=document.createRange(); r.selectNodeContents($("shareText")); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent="Seleccionado: copialo con Ctrl+C"; }
+  setTimeout(()=>{ b.textContent="Copiar mensaje"; },2500);
+});
 $("swap").addEventListener("input", e=>{ swap=+e.target.value; update(); });
 $("plus").onclick = ()=>{ eggs=Math.min(35,eggs+1); update(); };
 $("minus").onclick = ()=>{ eggs=Math.max(0,eggs-1); update(); };
