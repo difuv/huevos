@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>¿Cuántos huevos comés?</title>
+<title>Cómo reemplazar el huevo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Calculá cuántas gallinas, plata, agua y emisiones suman tus huevos, y reemplazalos de a poco con opciones más baratas y nutritivas.">
+<meta name="description" content="Más de 60 preparaciones argentinas sin huevo: con qué reemplazarlo en cada una, cuánto cuesta y qué aporta. Con precios y datos nutricionales.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Nunito+Sans:opsz,wght@6..12,400..800&display=swap">
 <style>
@@ -119,7 +119,7 @@ input[type=range]{width:100%; margin:16px 0 4px; accent-color:var(--yolk); heigh
 .buy a{font-weight:700}
 
 .tbl{overflow-x:auto; margin-top:14px}
-table{border-collapse:collapse; width:100%; min-width:540px; font-size:.88rem; background:var(--card); border-radius:12px; overflow:hidden}
+table{border-collapse:collapse; width:100%; min-width:900px; font-size:.88rem; background:var(--card); border-radius:12px; overflow:hidden}
 th,td{padding:9px 10px; border-bottom:1px solid var(--line); text-align:left}
 th{font-size:.74rem; text-transform:uppercase; letter-spacing:.05em; color:var(--soft)}
 td.n{text-align:right}
@@ -132,6 +132,55 @@ tr.base td{font-weight:700; background:var(--bad-soft); color:var(--bad)}
 
 .notes{font-size:.88rem; color:var(--soft)}
 .notes li{margin-bottom:6px}
+/* Preparaciones */
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+.kpis{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); margin-top:24px}
+.kpi{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; display:grid; gap:2px}
+.kpi b{font-family:var(--f-display); font-size:1.9rem; line-height:1}
+.kpi span{font-size:.88rem; color:var(--soft)}
+.kpi.good b{color:var(--leaf)}
+.finder{display:grid; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:14px; z-index:5; box-shadow:0 6px 18px -14px rgba(0,0,0,.4)}
+@media (min-width:760px){.finder{position:sticky; top:8px}}
+.search input{width:100%; font:inherit; font-size:1.05rem; padding:12px 14px; border-radius:12px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink)}
+.search input:focus{border-color:var(--yolk); outline:none}
+.chips{display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; scrollbar-width:thin}
+.chips .pill{white-space:nowrap; flex:none}
+.pill.on{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.pill.fn.on{background:var(--yolk); color:#1E2A26; border-color:var(--yolk)}
+.chip-lbl{font-size:.82rem; font-weight:800; color:var(--soft); align-self:center; flex:none; margin-right:2px}
+.sortrow{display:flex; align-items:center; gap:8px; font-size:.88rem; flex-wrap:wrap}
+.sortrow select{font:inherit; padding:5px 8px; border-radius:8px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink)}
+.count{margin-left:auto; color:var(--soft); font-weight:700}
+.preps{display:grid; gap:12px; margin-top:14px; grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.prep{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:8px; min-width:0}
+.prep-top{display:flex; justify-content:space-between; gap:8px; align-items:baseline; flex-wrap:wrap}
+.prep h3{font-size:1.25rem; margin:0}
+.prep .cat{font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--soft)}
+.meta{font-size:.9rem; color:var(--soft)} .meta b{color:var(--ink)}
+.fnrow{display:flex; flex-wrap:wrap; gap:5px}
+.fnchip{font-size:.75rem; font-weight:700; padding:2px 9px; border-radius:999px; background:var(--yolk-soft)}
+.swapbox{background:var(--leaf-soft); border-radius:12px; padding:10px 12px}
+.swapbox .lbl{font-size:.74rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--leaf)}
+.swapbox ul{margin:4px 0 0; padding-left:18px; font-weight:700}
+.prep .how{margin:0; font-size:.94rem}
+.prep .ptip{margin:0; font-size:.88rem; color:var(--soft)}
+.srcl{font-weight:700; color:var(--leaf); white-space:nowrap}
+.cmp{margin-top:auto; border-top:1px dashed var(--line); padding-top:10px; display:grid; gap:6px}
+.cost{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; font-size:.9rem}
+.tag{font-size:.8rem; font-weight:800; padding:3px 10px; border-radius:999px; background:var(--bg); border:1px solid var(--line)}
+.tag.good{background:var(--leaf); color:var(--bg); border-color:var(--leaf)}
+.tag.meh{background:var(--bad-soft); color:var(--bad); border-color:transparent}
+.nut{display:flex; flex-wrap:wrap; gap:4px 14px; font-size:.8rem; color:var(--soft)}
+.nv.up b{color:var(--leaf)} .nv.down b{color:var(--bad)}
+.empty{color:var(--soft)}
+th button{all:unset; cursor:pointer; text-decoration:underline dotted; text-underline-offset:3px}
+th button:focus-visible{outline:2px solid var(--yolk)}
+.bar{height:6px; background:var(--line); border-radius:3px; margin-bottom:4px; min-width:60px}
+.bar span{display:block; height:100%; border-radius:3px; background:var(--bad)}
+.bar span.ok{background:var(--leaf)}
+td.sirve{font-size:.82rem; color:var(--soft); min-width:160px}
+td.src{font-size:.8rem; min-width:150px}
+.soft{color:var(--soft)}
 /* Hablarlo */
 .tips{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .tip{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px}
@@ -164,15 +213,59 @@ tr.base td{font-weight:700; background:var(--bad-soft); color:var(--bad)}
   <header>
     <div>
       <div class="eyebrow">Argentina · 2026</div>
-      <h1>¿Cuántos huevos comés?</h1>
-      <p class="lede">Argentina es el país que más huevos come por persona en el mundo. Calculá tu consumo en un minuto y descubrí opciones más baratas y nutritivas para reemplazarlo de a poco.</p>
+      <h1>Cómo reemplazar el huevo</h1>
+      <p class="lede">Argentina es el país que más huevos come por persona en el mundo. Acá tenés <b id="nPreps">64</b> preparaciones de todos los días, con qué reemplazar el huevo en cada una, cuánto cuesta y qué aporta.</p>
     </div>
     <div class="egg" aria-hidden="true"></div>
   </header>
 
+  <div class="kpis" id="kpis"></div>
+
+  <!-- 1. Preparaciones -->
+  <section class="step" aria-labelledby="hPreps">
+    <h2 id="hPreps"><span class="step-n">1</span>Buscá tu preparación</h2>
+    <p class="sub">Elegí qué querés cocinar y mirá qué usar en lugar del huevo, cuánto sale y qué cambia en nutrientes. Los costos son solo de los huevos y de lo que los reemplaza, para la receta entera.</p>
+    <div class="finder">
+      <label class="search" for="q"><span class="sr">Buscar preparación</span>
+        <input type="search" id="q" placeholder="Buscá: tortilla, milanesas, flan…" autocomplete="off">
+      </label>
+      <div class="chips" id="cats" role="group" aria-label="Filtrar por tipo"></div>
+      <div class="chips" id="fns" role="group" aria-label="Filtrar por lo que hace el huevo"></div>
+      <div class="sortrow"><label for="sort">Ordenar</label>
+        <select id="sort"><option value="cat">Por tipo</option><option value="az">A–Z</option><option value="ahorro">Mayor ahorro</option><option value="huevos">Más huevos</option></select>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="preps" id="preps"></div>
+    <p class="empty" id="empty" hidden>No encontramos esa preparación. Probá con otra palabra o escribinos para sumarla.</p>
+  </section>
+
+  <!-- 2. Reemplazos comparados -->
+  <section class="step" aria-labelledby="hIng">
+    <h2 id="hIng"><span class="step-n">2</span>Los reemplazos, comparados</h2>
+    <p class="sub">Cuánto cuesta y qué aporta la cantidad de cada ingrediente que reemplaza <b>un huevo</b>. Tocá un encabezado para ordenar.</p>
+    <div class="tbl">
+      <table id="ingTable">
+        <thead><tr>
+          <th><button type="button" data-sort="n">Ingrediente</button></th>
+          <th>Por huevo</th>
+          <th class="n"><button type="button" data-sort="costo">Costo</button></th>
+          <th class="n"><button type="button" data-sort="prot">Proteína</button></th>
+          <th class="n"><button type="button" data-sort="fib">Fibra</button></th>
+          <th class="n"><button type="button" data-sort="kcal">Calorías</button></th>
+          <th class="n"><button type="button" data-sort="col">Colesterol</button></th>
+          <th>Sirve para</th>
+          <th>Precio relevado</th>
+        </tr></thead>
+        <tbody id="ingBody"></tbody>
+      </table>
+    </div>
+    <p class="hint" id="ingNote"></p>
+  </section>
+
   <!-- 1. Contar -->
   <section class="step">
-    <h2><span class="step-n">1</span>Tus huevos por semana</h2>
+    <h2><span class="step-n">3</span>¿Cuántos huevos comés por semana?</h2>
     <p class="sub">Contá también los que van "escondidos" en otras comidas. No hace falta que sea exacto.</p>
     <div class="card">
       <div class="input-row">
@@ -191,7 +284,7 @@ tr.base td{font-weight:700; background:var(--bad-soft); color:var(--bad)}
 
   <!-- 2. Mirar -->
   <section class="step">
-    <h2><span class="step-n">2</span>Tu consumo en un año</h2>
+    <h2><span class="step-n">4</span>Tu consumo en un año</h2>
     <p class="sub">Gallinas, plata, agua y emisiones que suman tus huevos en un año.</p>
     <div class="grid">
       <div class="stat bad"><div class="v" id="sEggsYear">0</div><div class="l">huevos por año</div><p id="sEggsYearP"></p></div>
@@ -233,7 +326,7 @@ tr.base td{font-weight:700; background:var(--bad-soft); color:var(--bad)}
 
   <!-- 3. Cambiar -->
   <section class="step">
-    <h2><span class="step-n">3</span>Cambiá a tu ritmo</h2>
+    <h2><span class="step-n">5</span>Cambiá a tu ritmo</h2>
     <p class="sub">No hace falta dejar todo de golpe. Elegí cuántos huevos por semana te animás a reemplazar.</p>
     <div class="swap-card">
       <div class="swap-head"><span>Reemplazo <b id="nSwap">2</b> de <span id="nEggs2">8</span> huevos por semana</span></div>
@@ -247,17 +340,6 @@ tr.base td{font-weight:700; background:var(--bad-soft); color:var(--bad)}
       <p class="hint" id="swapNote"></p>
     </div>
 
-    <h3 style="margin:28px 0 10px; font-size:1.35rem">Qué usar en lugar del huevo</h3>
-    <div class="subs" id="subs"></div>
-
-    <div class="tbl">
-      <table>
-        <thead><tr><th>Para reemplazar 1 huevo</th><th class="n">Cuánto</th><th class="n">Proteína</th><th class="n">Fibra</th><th class="n">Costo aprox.</th></tr></thead>
-        <tbody id="tbl"></tbody>
-      </table>
-    </div>
-    <p class="hint">Precios relevados en tiendas online de Buenos Aires en octubre de 2026. Cambian seguido: tomalos como referencia. Valores nutricionales aproximados.</p>
-
     <h3 style="margin:28px 0 10px; font-size:1.35rem">Un plan de cuatro semanas</h3>
     <div class="plan">
       <div class="week"><b>Semana 1</b><p>Tortas, budines y panqueques con media banana pisada en lugar de cada huevo. Es el cambio más fácil.</p></div>
@@ -269,7 +351,7 @@ tr.base td{font-weight:700; background:var(--bad-soft); color:var(--bad)}
 
   <!-- 4. Hablarlo -->
   <section class="step" aria-labelledby="hHablar">
-    <h2 id="hHablar"><span class="step-n">4</span>Cómo hablarlo con otros</h2>
+    <h2 id="hHablar"><span class="step-n">6</span>Cómo hablarlo con otros</h2>
     <p class="sub">Si querés que tu familia o tus amigos coman menos huevo, estos datos ayudan. Lo que más convence casi nunca es un sermón: es una buena comida y una charla sin juicio.</p>
 
     <div class="tips">
@@ -281,7 +363,7 @@ tr.base td{font-weight:700; background:var(--bad-soft); color:var(--bad)}
 
     <h3 style="margin:28px 0 10px; font-size:1.35rem">Argumentos según a quién le hablás</h3>
     <div class="args">
-      <div class="arg"><div class="who">Para quien cuida la plata</div><h4>Lo mismo en proteína, por menos de la mitad</h4><p>Un huevo sale unos $233 (maple de 30 a $6.990). La porción de lentejas o de harina de garbanzo que da la misma proteína cuesta alrededor de $80 a $110, y además trae fibra.</p></div>
+      <div class="arg"><div class="who">Para quien cuida la plata</div><h4>Lo mismo en proteína, por la mitad</h4><p>Un huevo sale unos $235 (maple de 30 a $7.059). La porción de lentejas, de harina de garbanzo o de soja texturizada que da la misma proteína cuesta entre $60 y $130, y además trae fibra.</p></div>
       <div class="arg"><div class="who">Para quien quiere a los animales</div><h4>Menos espacio que una hoja A4</h4><p>La mayoría de las gallinas ponedoras de Argentina vive en jaulas, sin poder abrir las alas. Por cada gallina que entra a producir, en general se descarta un pollito macho al nacer.</p></div>
       <div class="arg"><div class="who">Para quien se preocupa por el ambiente</div><h4>Cada maple pesa en el clima</h4><p>Producir un kilo de huevo emite unos 4,7 kg de CO₂ y usa unos 580 litros de agua dulce. Las legumbres que lo reemplazan necesitan mucho menos.</p></div>
       <div class="arg"><div class="who">Para quien piensa en su salud</div><h4>Sumar fibra, sin colesterol</h4><p>El huevo no tiene fibra y la mayoría comemos menos de la recomendada. Las legumbres suman fibra y no tienen colesterol. Sobre el huevo en sí, la evidencia no es unánime: mejor no exagerar.</p></div>
@@ -309,9 +391,11 @@ tr.base td{font-weight:700; background:var(--bad-soft); color:var(--bad)}
     <ul>
       <li>Consumo de 398 huevos por persona al año (unos 8 por semana), 18.970 millones de huevos y 62,7 millones de gallinas en 2025: <a href="https://www.canal26.com/economia/2026/01/14/produccion-de-huevos-en-2025-crecio-casi-9-y-argentina-se-convirtio-en-el-principal-consumidor-por-habitante-del-mundo/" target="_blank" rel="noopener">Informe Productivo CAPIA</a>. De ahí sale el promedio de 302 huevos por gallina por año.</li>
       <li>Inicio de postura cerca de las 20 semanas y ciclo hasta las 100 semanas: <a href="https://lohmann-breeders.com/files/downloads/LEAFLETS/Cage/LSL-CLASSIC/2021_Lohmann-infographic_LSL-CLASSIC-CAGE_ESP.pdf" target="_blank" rel="noopener">guía de una de las principales genéticas de ponedoras (Lohmann)</a>. Los pollitos machos se estiman como uno por cada gallina que se reemplaza (unos 80 semanas de postura). Sobre el descarte de machos: <a href="https://agfundernews.com/orbem-begins-us-rollout-of-mri-based-in-ovo-sexing-tech" target="_blank" rel="noopener">AgFunder News</a>.</li>
-      <li>Ambiente por kilo de huevo (55 g por unidad): 4,67 kg de CO₂ equivalente y 578 litros de agua dulce, según <a href="https://ourworldindata.org/grapher/water-withdrawals-per-kg-poore" target="_blank" rel="noopener">Poore y Nemecek (2018), vía Our World in Data</a>.</li>
+      <li>Ambiente por kilo de huevo (50 g por unidad sin cáscara): 4,67 kg de CO₂ equivalente y 578 litros de agua dulce, según <a href="https://ourworldindata.org/grapher/water-withdrawals-per-kg-poore" target="_blank" rel="noopener">Poore y Nemecek (2018), vía Our World in Data</a>.</li>
       <li>Salud: <a href="https://medicalresearch.com/study-finds-no-link-between-moderate-egg-consumption-and-overall-cvd-risk/" target="_blank" rel="noopener">Drouin-Chartier y otros, BMJ 2020</a>. Riesgo cardiovascular y mortalidad: <a href="https://solaci.org/en/2020/01/14/egg-consumption-and-mortality-due-to-cardiovascular-events/" target="_blank" rel="noopener">Zhong y otros, JAMA 2019</a>. Diabetes: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7458776" target="_blank" rel="noopener">Drouin-Chartier y otros, Am J Clin Nutr 2020</a>. Proteína vegetal en lugar de huevo: <a href="https://www.tctmd.com/news/plants-and-animals-proteins-link-mortality-and-cardiovascular-death-depends-its-source" target="_blank" rel="noopener">Song y otros, JAMA Internal Medicine 2016</a>. No usamos el estudio que comparó la yema con el cigarrillo porque es metodológicamente débil: <a href="https://www.schulich.uwo.ca/schulichhome/articles/2012/08/13/egg-yolk-consumption-almost-as-bad-as-smoking-when-it-comes-to-atherosclerosis.html" target="_blank" rel="noopener">Spence y otros, Atherosclerosis 2012</a> y sus <a href="https://www.betterfarming.com/magazines/better-farming-ontario/featured-articles/opinions-differ-on-latest-egg-yolk-science" target="_blank" rel="noopener">críticas</a>. Reemplazos en repostería: <a href="https://www.directoalpaladar.com/curso-de-cocina/huevos-nevera-5-alimentos-que-reemplazan-ingrediente-se-lucen-pasteleria-vegana" target="_blank" rel="noopener">Directo al Paladar</a>. Fibra: <a href="https://www.redaccionmedica.com/ultimas-noticias/20230717/la-oms-recomienda-que-los-adultos-consuman-al-menos-gramos-de-verduras-frutas-dia/103917_0.amp.html" target="_blank" rel="noopener">recomendación de la OMS</a>.</li>
-      <li>Precio del huevo: maple de 30 a $6.990 (<a href="https://pricely.ar/product/7795282000482" target="_blank" rel="noopener">Pricely</a>). Los demás precios, en los links de cada producto.</li>
+      <li>Precios: relevados el 29 de noviembre de 2026 en tiendas online (sobre todo Carrefour; tofu, sal negra y agar en dietéticas). El huevo, maple de 30 a $7.059 (<a href="https://www.carrefour.com.ar/huevo-blanco-el-mercado-carton-30-uni/p" target="_blank" rel="noopener">Carrefour</a>), el más barato que encontramos; en otras tiendas llega a $9.499. Cada precio tiene su link en la tabla de reemplazos. Para los garbanzos en conserva estimamos 60% de peso escurrido.</li>
+      <li>Nutrientes: <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central</a> (huevo: 12,6 g de proteína y 372 mg de colesterol cada 100 g; 50 g por unidad). Soja texturizada, con el valor de la harina de soja desgrasada; aquafaba, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9957096" target="_blank" rel="noopener">Fuentes Choya y otros, Foods 2023</a>. Los nutrientes de cada preparación comparan solo los huevos con lo que los reemplaza.</li>
+      <li>Técnicas de reemplazo: cada preparación tiene el link a una receta de referencia (medios gastronómicos y blogs de cocina vegana). Los huevos de cada receta son los de una versión típica argentina.</li>
       <li>Esto es información general, no consejo médico. Si tenés una condición de salud, consultá con un profesional de nutrición.</li>
     </ul>
   </section>
@@ -324,69 +408,148 @@ tr.base td{font-weight:700; background:var(--bad-soft); color:var(--bad)}
   </nav>
 </div>
 
+<script src="ingredientes.js"></script>
+<script src="preparaciones.js"></script>
 <script>
 // Datos
+// Datos fijos del consumo y el ambiente
 const PER_HEN = 302;            // huevos por gallina por año (CAPIA 2025)
 const LAY_WEEKS = 80;           // semanas de postura (Lohmann)
-const EGG_KG = 0.055;
 const CO2_KG = 4.67, WATER_KG = 578;   // por kg de huevo (Poore & Nemecek)
-const EGG_PRICE = 6990/30;      // $ por huevo
 const AVG_WEEK = 398/52;
 
-// Reemplazos por 1 huevo (valores aproximados)
-const SUBS = [
-  {n:"Lentejas", use:"Guisos, hamburguesas, ensaladas y rellenos", q:"26 g secas (unos 60 g cocidas)", prot:6.3, fib:2.8, price:4070, per:1000, g:26,
-   how:"Igualan la proteína de un huevo y suman fibra y hierro. Un guiso de lentejas o unas hamburguesas caseras reemplazan varios huevos de la semana.",
-   tags:[["good","Más barato"],["good","Igual proteína"],["good","Con fibra y hierro"]],
-   buy:[["El Portugués, 1 kg","https://www.elportugues.com.ar/productos/lentejas-x-1kg-el-portugues/"],["Mercado Libre","https://listado.mercadolibre.com.ar/lentejas-por-kilo"]]},
-  {n:"Quinoa", use:"Ensaladas, bowls, guarniciones, hamburguesas", q:"45 g secos (unos 130 g cocidos)", prot:6.3, fib:3.2, price:6290, per:1000, g:45,
-   how:"Lavala bien y cocinala 15 minutos. Tiene proteína completa, como el huevo, y además fibra.",
-   tags:[["good","Proteína completa"],["good","Con fibra"],["meh","Algo más cara que el huevo"]],
-   buy:[["Positiva, 1 kg","https://www.positivamarket.com.ar/productos/quinoa-nacional-1kg/"],["Mercado Libre","https://listado.mercadolibre.com.ar/quinoa-x-kilo"]]},
-  {n:"Harina de garbanzo", use:"Tortillas, revueltos, rebozados, omelettes", q:"3 cucharadas (30 g) + 3 de agua", prot:6.6, fib:3, price:2640, per:1000, g:30,
-   how:"Mezclá harina con agua hasta que quede como huevo batido. Para tortilla o revuelto, sumá cúrcuma y una pizca de sal negra.",
-   tags:[["good","Más barato"],["good","Igual proteína"],["good","Con fibra"]],
-   buy:[["El Portugués, 1 kg","https://www.elportugues.com.ar/productos/harina-de-garbanzo-x-1kg/"],["Positiva, 1 kg","https://www.positivamarket.com.ar/productos/harina-de-garbanzo-1kg/"],["Mercado Libre","https://listado.mercadolibre.com.ar/harina-de-garbanzo"]]},
-  {n:"Banana pisada", use:"Tortas, budines, muffins, panqueques", q:"media banana bien madura, pisada (unos 60 g)", prot:0.7, fib:1.6, price:0, per:1, g:0, noprice:true,
-   how:"Pisala con un tenedor hasta que quede como puré y sumala a la masa en lugar del huevo. Ideal para recetas dulces; si la receta lleva 3 o más huevos, sumá media cucharadita de polvo de hornear.",
-   tags:[["good","Lo tenés en casa"],["good","Más barato"],["meh","Para unir y dar humedad, no aporta proteína"],["","Da un toque de sabor a banana"]],
-   buy:[]},
-  {n:"Soja texturizada", use:"Proteína en guisos, rellenos, salsas y hamburguesas", q:"15 g secos (rinden unos 45 g hidratados)", prot:7.5, fib:2.6, price:3000, per:1000, g:15,
-   how:"Hidratala 10 minutos en agua caliente o caldo, escurrila y cocinala como carne picada. Ideal para rellenos de empanadas.",
-   tags:[["good","Más barato"],["good","Más proteína"],["good","Con fibra"]],
-   buy:[["Moragreen, 1 kg","https://www.moragreen.com.ar/productos/soja-texturizada-fina-1-kg/"],["Mercado Libre","https://listado.mercadolibre.com.ar/soja-texturizada-x-1-kilo"]]},
-  {n:"Tofu", use:"Revuelto de desayuno, \"huevo\" a la plancha", q:"50 g de tofu firme", prot:6, fib:0.5, price:8500, per:350, g:50,
-   how:"Desmenuzalo con un tenedor, saltealo con cúrcuma, sal negra y un chorrito de leche vegetal. Queda igual a un revuelto.",
-   tags:[["good","Igual proteína"],["meh","Más caro que el huevo"]],
-   buy:[["Soyana 350 g, The Food Market","https://www.thefoodmarket.com.ar/tofu-organico-soyana-x-350-g/p"],["Tofu artesanal 600 g, Tu Mercadito Vegano","https://tumercaditovegano.com.ar/producto/tofu-organico-artesanal-envasado-al-vacio/"]]},
-  {n:"Aquafaba", use:"Merengues, mousse, mayonesa casera", q:"3 cucharadas del líquido de garbanzos", prot:0, fib:0, price:0, per:1, g:0, free:true,
-   how:"Es el agua de los garbanzos en lata o de cocción. Batida, se pone como clara a nieve. Prácticamente gratis: la tirás igual.",
-   tags:[["good","Gratis"],["meh","Solo para claras: no aporta nutrientes"]],
-   buy:[]}
-];
+// Precios y nutrientes: ingredientes.js. Preparaciones: preparaciones.js
+const ING = window.ING, PREPS = window.PREPS, H = window.HUEVO, SRC = window.PREP_SRC || {};
+const EGG_G = H.peso, EGG_KG = EGG_G/1000;
+const EGG_PRICE = H.precio/H.cant;
 
 const $ = id => document.getElementById(id);
 const nf0 = new Intl.NumberFormat("es-AR",{maximumFractionDigits:0});
 const nf1 = new Intl.NumberFormat("es-AR",{maximumFractionDigits:1, minimumFractionDigits:1});
-const money = x => "$" + nf0.format(x);
-const costPerEgg = s => s.free ? 0 : s.price/s.per*s.g;
+const money = x => "$" + nf0.format(Math.round(x));
+const esc = t => String(t).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+const unitCost = id => { const i = ING[id]; return i && i.precio != null ? i.precio / i.cant : null; };
+const nutr = (id, q, k) => { const v = ING[id] && ING[id].n100 && ING[id].n100[k]; return v == null ? 0 : v*q/100; };
+const eggN = (n, k) => (H.n100[k] || 0) * EGG_G * n / 100;
+
+const CATS = {tortillas:"Tortillas y revueltos", rebozados:"Rebozados y bocados", tartas:"Tartas y rellenos", masas:"Masas, panes y pastas",
+  salsas:"Salsas y ensaladas", tortas:"Tortas y budines", galletitas:"Galletitas y masitas", desayuno:"Desayuno y merienda", postres:"Postres"};
+const FNS = {unir:"Une", cuajar:"Cuaja", leudar:"Leuda", espumar:"Hace espuma", emulsionar:"Emulsiona", humedad:"Da humedad", color:"Da color y brillo", "proteína":"Aporta proteína"};
+
+// Cálculo por preparación
+PREPS.forEach(p=>{
+  let cost = 0; const missing = [];
+  p.rep.forEach(([id,q])=>{ const u = unitCost(id); if(u == null) missing.push(ING[id] ? ING[id].n : id); else cost += u*q; });
+  const nut = k => p.rep.reduce((a,[id,q])=>a + nutr(id,q,k), 0);
+  p.c = {egg: p.huevos*EGG_PRICE, cost, missing,
+    prot:[eggN(p.huevos,"prot"), nut("prot")], fib:[eggN(p.huevos,"fib"), nut("fib")], col:[eggN(p.huevos,"col"), nut("col")]};
+  p.c.ahorro = p.c.egg - p.c.cost;
+  p.text = (p.n+" "+CATS[p.cat]+" "+p.how).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+});
+
+function qtyTxt(id, q){
+  const i = ING[id]; if(!i) return esc(id);
+  if(i.pizca && q <= 2) return `una pizca de ${esc(i.corto)}`;
+  return `${nf0.format(q)} ${i.u} de ${esc(i.corto)}`;
+}
+
+// KPIs
+(function(){
+  const cheaper = PREPS.filter(p=>!p.c.missing.length && p.c.cost < p.c.egg).length;
+  const eggsAll = PREPS.reduce((a,p)=>a+p.huevos,0);
+  $("nPreps").textContent = PREPS.length;
+  $("kpis").innerHTML = `
+    <div class="kpi"><b>${PREPS.length}</b><span>preparaciones con su reemplazo</span></div>
+    <div class="kpi"><b>${money(EGG_PRICE)}</b><span>cuesta un huevo (maple de ${H.cant} a ${money(H.precio)})</span></div>
+    <div class="kpi good"><b>${cheaper} de ${PREPS.length}</b><span>salen más baratas sin huevo</span></div>
+    <div class="kpi"><b>${nf0.format(eggsAll)}</b><span>huevos que te ahorrás si las cocinás todas una vez</span></div>`;
+})();
+
+// Filtros
+let fCat = "", fFn = "", fQ = "";
+$("cats").innerHTML = `<button type="button" class="pill on" data-cat="">Todas</button>` +
+  Object.entries(CATS).map(([k,v])=>`<button type="button" class="pill" data-cat="${k}">${v}</button>`).join("");
+$("fns").innerHTML = `<span class="chip-lbl">El huevo:</span>` +
+  Object.entries(FNS).map(([k,v])=>`<button type="button" class="pill fn" data-fn="${k}" aria-pressed="false">${v}</button>`).join("");
+
+function prepCard(p){
+  const c = p.c, ok = !c.missing.length;
+  const verdict = !ok ? `<span class="tag">Precio sin relevar: ${esc(c.missing.join(", "))}</span>` :
+    c.ahorro >= 0.5 ? `<span class="tag good">Ahorrás ${money(c.ahorro)}</span>` :
+    c.ahorro <= -0.5 ? `<span class="tag meh">Cuesta ${money(-c.ahorro)} más</span>` : `<span class="tag">Cuesta lo mismo</span>`;
+  const arrow = (a,b,u,good)=>{ const cls = b>a+0.05 ? (good==="up"?"up":"down") : b<a-0.05 ? (good==="up"?"down":"up") : "";
+    return `<span class="nv ${cls}">${nf0.format(a)} → <b>${nf0.format(b)}</b> ${u}</span>`; };
+  return `<article class="prep">
+    <div class="prep-top"><h3>${esc(p.n)}</h3><span class="cat">${CATS[p.cat]}</span></div>
+    <div class="meta">Lleva <b>${p.huevos} ${p.huevos===1?"huevo":"huevos"}</b> · rinde ${esc(p.porc)}</div>
+    <div class="fnrow">${p.fn.map(f=>`<span class="fnchip">${FNS[f]}</span>`).join("")}</div>
+    <div class="swapbox"><span class="lbl">En lugar de ${p.huevos===1?"el huevo":"los huevos"}</span>
+      <ul>${p.rep.map(([id,q])=>`<li>${qtyTxt(id,q)}</li>`).join("")}</ul></div>
+    <p class="how">${esc(p.how)}</p>
+    <p class="ptip"><b>Tip:</b> ${esc(p.tip)}${SRC[p.n]?` <a class="srcl" href="${esc(SRC[p.n])}" target="_blank" rel="noopener">Ver receta de referencia</a>`:""}</p>
+    <div class="cmp">
+      <div class="cost"><span>Con huevo <b>${money(c.egg)}</b></span><span aria-hidden="true">→</span><span>Sin huevo <b>${ok?money(c.cost):"s/d"}</b></span>${verdict}</div>
+      <div class="nut"><span>Proteína ${arrow(c.prot[0],c.prot[1],"g","up")}</span><span>Fibra ${arrow(c.fib[0],c.fib[1],"g","up")}</span><span>Colesterol ${arrow(c.col[0],c.col[1],"mg","down")}</span></div>
+    </div>
+  </article>`;
+}
+
+function renderPreps(){
+  const q = fQ.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").trim();
+  let list = PREPS.filter(p=>(!fCat || p.cat===fCat) && (!fFn || p.fn.includes(fFn)) && (!q || p.text.includes(q)));
+  const order = Object.keys(CATS), so = $("sort").value;
+  list = list.slice().sort((a,b)=> so==="az" ? a.n.localeCompare(b.n,"es") :
+    so==="ahorro" ? (b.c.missing.length?-1e9:b.c.ahorro) - (a.c.missing.length?-1e9:a.c.ahorro) :
+    so==="huevos" ? b.huevos-a.huevos : order.indexOf(a.cat)-order.indexOf(b.cat));
+  $("preps").innerHTML = list.map(prepCard).join("");
+  $("count").textContent = `${list.length} ${list.length===1?"preparación":"preparaciones"}`;
+  $("empty").hidden = list.length>0;
+}
+$("q").addEventListener("input", e=>{ fQ = e.target.value; renderPreps(); });
+$("sort").addEventListener("change", renderPreps);
+document.addEventListener("click", e=>{
+  const c = e.target.closest("[data-cat]");
+  if(c){ fCat = c.dataset.cat; document.querySelectorAll("[data-cat]").forEach(b=>b.classList.toggle("on", b===c)); renderPreps(); }
+  const f = e.target.closest("[data-fn]");
+  if(f){ fFn = fFn===f.dataset.fn ? "" : f.dataset.fn; document.querySelectorAll("[data-fn]").forEach(b=>{ const on = b.dataset.fn===fFn; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); }); renderPreps(); }
+});
+renderPreps();
+
+// Tabla de ingredientes (por huevo)
+const ROWS = Object.entries(ING).filter(([,i])=>i.porHuevo).map(([id,i])=>({id, n:i.n, txt:i.porHuevoTxt, sirve:i.sirve,
+  costo: unitCost(id)==null ? null : unitCost(id)*i.porHuevo,
+  prot: nutr(id,i.porHuevo,"prot"), fib: nutr(id,i.porHuevo,"fib"), col: nutr(id,i.porHuevo,"col"),
+  kcal: i.n100 && i.n100.kcal!=null ? i.n100.kcal*i.porHuevo/100 : null, i}));
+const EGG_ROW = {n:"Huevo", txt:`1 unidad (${EGG_G} g sin cáscara)`, sirve:"", costo:EGG_PRICE, prot:eggN(1,"prot"), fib:eggN(1,"fib"), col:eggN(1,"col"), kcal:eggN(1,"kcal"), i:H};
+let tSort = "costo", tDir = 1;
+function priceCell(i){ return i.precio==null ? `<span class="soft">Sin precio relevado</span>` :
+  `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.tienda)}</a>: ${money(i.precio)} ${esc(i.pres)}`; }
+function renderIng(){
+  const maxC = Math.max(EGG_PRICE, ...ROWS.map(r=>r.costo||0));
+  const rows = ROWS.slice().sort((a,b)=>{ const x=a[tSort], y=b[tSort];
+    if(tSort==="n") return a.n.localeCompare(b.n,"es")*tDir;
+    return ((x==null?1e12:x)-(y==null?1e12:y))*tDir; });
+  const tr = (r,base)=>`<tr class="${base?"base":""}">
+    <td><b>${esc(r.n)}</b></td><td>${esc(r.txt)}</td>
+    <td class="n"><div class="bar"><span style="width:${r.costo==null?0:Math.max(2,r.costo/maxC*100)}%" class="${!base && r.costo!=null && r.costo<EGG_PRICE?"ok":""}"></span></div>${r.costo==null?"s/d":r.costo<1?"Casi gratis":money(r.costo)}</td>
+    <td class="n">${nf1.format(r.prot)} g</td><td class="n">${nf1.format(r.fib)} g</td>
+    <td class="n">${r.kcal==null?"s/d":nf0.format(r.kcal)}</td><td class="n">${nf0.format(r.col)} mg</td>
+    <td class="sirve">${esc(r.sirve)}</td><td class="src">${priceCell(r.i)}</td></tr>`;
+  $("ingBody").innerHTML = tr(EGG_ROW,true) + rows.map(r=>tr(r,false)).join("");
+  document.querySelectorAll("[data-sort]").forEach(b=>b.setAttribute("aria-sort", b.dataset.sort===tSort ? (tDir>0?"ascending":"descending") : "none"));
+}
+document.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{ const k=b.dataset.sort; tDir = tSort===k ? -tDir : (k==="prot"||k==="fib"?-1:1); tSort=k; renderIng(); });
+renderIng();
+$("ingNote").textContent = `Precios relevados en tiendas online de Argentina en ${window.RELEVADO}. Cambian seguido: tomalos como referencia. Nutrientes por la cantidad que reemplaza un huevo, según USDA FoodData Central y etiquetas; valores aproximados.`;
+
+// Calculadora: reemplazos con proteína
+const SUBS = ["lentejas","garbanzo","texturizada","tofu","quinoa"].filter(id=>ING[id] && unitCost(id)!=null)
+  .map(id=>({id, n:ING[id].n, fib:nutr(id,ING[id].porHuevo,"fib"), cost:unitCost(id)*ING[id].porHuevo}));
+const costPerEgg = s => s.cost;
 let eggs = 8, swap = 2, pick = 0;
-const PICKABLE = SUBS.map((s,i)=>i).filter(i=>SUBS[i].prot>=6);
-function renderPick(){ $("pick").innerHTML = '<span class="hint" style="margin:0 4px 0 0">Reemplazar con:</span>' + PICKABLE.map(i=>`<button type="button" class="pill" data-pick="${i}" aria-pressed="${i===pick}" style="${i===pick?'background:var(--leaf);color:var(--bg);border-color:var(--leaf)':''}">${SUBS[i].n}</button>`).join(""); }
+function renderPick(){ $("pick").innerHTML = '<span class="hint" style="margin:0 4px 0 0">Reemplazar con:</span>' + SUBS.map((s,i)=>`<button type="button" class="pill" data-pick="${i}" aria-pressed="${i===pick}" style="${i===pick?'background:var(--leaf);color:var(--bg);border-color:var(--leaf)':''}">${s.n}</button>`).join(""); }
 document.addEventListener("click", e=>{ const b=e.target.closest("[data-pick]"); if(b){ pick=+b.dataset.pick; update(); } });
-
-// Tarjetas de reemplazo
-$("subs").innerHTML = SUBS.map(s=>`
-  <article class="sub-card">
-    <div class="sub-top"><h3>${s.n}</h3><span class="use">${s.use}</span></div>
-    <p class="how"><b>Por cada huevo:</b> ${s.q}. ${s.how}</p>
-    <div class="facts">${s.tags.map(([c,t])=>`<span class="fact ${c}">${t}</span>`).join("")}<span class="fact">${s.free?"Gratis":s.noprice?"Precio de verdulería":money(costPerEgg(s))+" por huevo"}</span><span class="fact meh">El huevo: ${money(EGG_PRICE)}</span></div>
-    ${s.buy.length?`<div class="buy">Dónde comprar: ${s.buy.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join(" · ")}</div>`:""}
-  </article>`).join("");
-
-$("tbl").innerHTML = `<tr class="base"><td>Huevo</td><td class="n">1 unidad (55 g)</td><td class="n">6,3 g</td><td class="n">0 g</td><td class="n">${money(EGG_PRICE)}</td></tr>` +
-  SUBS.map(s=>`<tr><td>${s.n}</td><td class="n">${s.free?"3 cdas":s.noprice?"½ banana":s.g+" g"}</td><td class="n">${nf1.format(s.prot)} g</td><td class="n">${nf1.format(s.fib)} g</td><td class="n">${s.free?"Gratis":s.noprice?"Variable":money(costPerEgg(s))}</td></tr>`).join("");
 
 function hensHTML(x){
   const full=Math.floor(x), frac=x-full; let h="";
@@ -411,7 +574,7 @@ function update(){
   $("sCO2P").textContent = `Por los ${nf1.format(kg)} kg de huevo que comés por año.`;
   $("sWater").textContent = nf0.format(kg*WATER_KG);
   $("sMoney").textContent = money(year*EGG_PRICE);
-  $("sMoneyP").textContent = `A ${money(EGG_PRICE)} por huevo (maple de 30 a $6.990). Con lentejas, la misma proteína te costaría ${money(year*costPerEgg(SUBS[0]))}.`;
+  $("sMoneyP").textContent = `A ${money(EGG_PRICE)} por huevo (maple de ${H.cant} a ${money(H.precio)}). Con ${SUBS[0].n.toLowerCase()}, la misma proteína te costaría ${money(year*costPerEgg(SUBS[0]))}.`;
 
   // Cambio
   const left = eggs - swap, hens1 = left*52/PER_HEN;
